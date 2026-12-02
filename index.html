@@ -1092,6 +1092,7 @@ const LOJA = {
 };
 const CATS = {corrida: 'Corrida', casual: 'Casual', basquete: 'Basquete', skate: 'Skate'};
 const FILTROS = [['todos','Todos'],['lancamentos','Lançamentos'],['corrida','Corrida'],['casual','Casual'],['basquete','Basquete'],['skate','Skate'],['ofertas','Ofertas']];
+const ADMIN_EMAILS = [].concat((window.AISHA_FIREBASE || {}).adminEmails || (window.AISHA_FIREBASE || {}).adminEmail || []).map(e => String(e).trim().toLowerCase()).filter(Boolean);
 const TAMANHOS = [33,34,35,36,37,38,39,40,41,42,43,44];
 const LOW = 2;   // com 1 ou 2 pares no tamanho, o site mostra "últimos pares"
 // prévia (claude.ai / computador local) mostra os tênis de exemplo; no site hospedado (Netlify / domínio próprio) eles nunca aparecem
@@ -1198,15 +1199,20 @@ const DB = {
     onChange(this.products);
    }, err => { console.error(err); toast('Não foi possível carregar o catálogo agora.'); onChange([]); });
    // só o e-mail do lojista abre o painel; qualquer outra conta é desconectada na hora
-   au.onAuthStateChanged(auth, u => { const ok = !!u && String(u.email || '').toLowerCase() === String(FB.adminEmail || '').toLowerCase(); if (u && !ok) au.signOut(auth); this._setAdmin(ok); });
+   au.onAuthStateChanged(auth, u => { const ok = !!u && ADMIN_EMAILS.includes(String(u.email || '').toLowerCase()); if (u && !ok) au.signOut(auth); this._setAdmin(ok); });
    fs.onSnapshot(fs.doc(db, 'config', 'site'), d => this._cfgCb && this._cfgCb(d.exists() ? d.data() : null), err => console.error(err));
   } catch (e) { console.error(e); toast('Falha ao conectar ao banco de dados.'); onChange([]); }
  },
  async login(pw) {
   if (this.mode === 'demo') { await new Promise(r => setTimeout(r, 400)); if (pw !== 'aisha-demo') throw new Error('Senha incorreta.'); store.set('aisha_demo_admin', true); this._setAdmin(true); return; }
   const {au, auth} = this._fb;
-  try { await au.setPersistence(auth, au.browserLocalPersistence); await au.signInWithEmailAndPassword(auth, FB.adminEmail, pw); }
-  catch (e) { throw new Error(/too-many/.test(e.code) ? 'Muitas tentativas. Aguarde alguns minutos.' : 'Senha incorreta.'); }
+  // o painel pede só a senha: ela é testada em cada login cadastrado (lojista e suporte)
+  await au.setPersistence(auth, au.browserLocalPersistence).catch(() => {});
+  for (const email of ADMIN_EMAILS) {
+   try { await au.signInWithEmailAndPassword(auth, email, pw); return; }
+   catch (e) { if (/too-many/.test(e.code)) throw new Error('Muitas tentativas. Aguarde alguns minutos.'); }
+  }
+  throw new Error('Senha incorreta.');
  },
  async logout() { if (this.mode === 'demo') { store.set('aisha_demo_admin', false); this._setAdmin(false); return; } await this._fb.au.signOut(this._fb.auth); },
  async save(p) {

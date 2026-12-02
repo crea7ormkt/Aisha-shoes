@@ -26,7 +26,7 @@ window.AISHA_FIREBASE = {
     appId: "1:000000000000:web:0000000000000000"
   },
   */
-  // e-mail do usuário do lojista criado em Authentication > Usuários.
-  // O painel pede só a senha; o e-mail fica aqui.
-  adminEmail: "crea7ormkt@gmail.com"
+  // logins do painel criados em Authentication > Usuários (lojista e suporte Crea7or).
+  // O painel pede só a senha; os e-mails ficam aqui e também em firestore.rules.
+  adminEmails: ["aishashoes@gmail.com", "crea7ormkt@gmail.com"]
 };
