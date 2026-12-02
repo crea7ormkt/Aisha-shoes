@@ -10,7 +10,14 @@
    a proteção fica nas regras do Firestore (firestore.rules).
    ========================================================= */
 window.AISHA_FIREBASE = {
-  firebase: null,
+  firebase: {
+    apiKey: "AIzaSyCgrmlpBwtKzQz7AnQvZjo1gtAmoC2KlMY",
+    authDomain: "aisha-shoes.firebaseapp.com",
+    projectId: "aisha-shoes",
+    storageBucket: "aisha-shoes.firebasestorage.app",
+    messagingSenderId: "259383012624",
+    appId: "1:259383012624:web:ff0104a867db35c3f50995"
+  },
   /* exemplo:
   firebase: {
     apiKey: "AIza...",
@@ -21,5 +28,5 @@ window.AISHA_FIREBASE = {
   */
   // e-mail do usuário do lojista criado em Authentication > Usuários.
   // O painel pede só a senha; o e-mail fica aqui.
-  adminEmail: "contato@aishashoes.com.br"
+  adminEmail: "crea7ormkt@gmail.com"
 };
