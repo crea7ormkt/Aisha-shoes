@@ -167,9 +167,13 @@ body.is-admin .adm-bar{display:flex}
 .sty{position:relative;aspect-ratio:.82;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--card);text-align:left;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;transition:transform .45s var(--ease),border-color .3s,box-shadow .45s;isolation:isolate}
 .sty:hover{transform:translateY(-8px);border-color:rgba(255,182,46,.55);box-shadow:0 30px 60px -30px rgba(255,182,46,.5)}
 .sty::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--g)}
-.sty img{position:absolute;z-index:-1;width:118%;left:-4%;top:12%;transform:rotate(-16deg);transition:transform .6s var(--ease);filter:drop-shadow(0 24px 26px rgba(0,0,0,.55))}
-.sty:hover img{transform:rotate(-6deg) scale(1.06)}
-.sty-n{position:absolute;top:20px;left:22px;font-size:12.5px;font-weight:700;letter-spacing:.12em;color:rgba(255,255,255,.7)}
+.sty img{position:absolute;z-index:-1;left:6%;top:11%;width:88%;height:39%;object-fit:contain;transform:rotate(-9deg);transition:transform .6s var(--ease),opacity .45s;filter:drop-shadow(0 22px 22px rgba(0,0,0,.6))}
+.sty:hover img{transform:rotate(-4deg) scale(1.07)}
+.sty img.ld{opacity:0}
+.sty img.cv{left:0;top:0;width:100%;height:66%;object-fit:cover;transform:none;filter:none;-webkit-mask-image:linear-gradient(#000 50%,transparent);mask-image:linear-gradient(#000 50%,transparent)}
+.sty:hover img.cv{transform:scale(1.05)}
+.sty-ic{position:absolute;z-index:-1;left:28%;top:18%;width:44%;height:36%;color:rgba(255,255,255,.14)}
+.sty-n{position:absolute;top:20px;left:22px;font-size:12.5px;font-weight:700;letter-spacing:.12em;color:rgba(255,255,255,.7);text-shadow:0 1px 6px rgba(0,0,0,.5)}
 .sty h3{font-size:clamp(30px,3vw,42px)}
 .sty small{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:14px;color:#d4d4d4}
 .sty small i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#0a0a0a;transition:background .25s,transform .25s}
@@ -263,7 +267,10 @@ body.is-admin .adm-bar{display:flex}
 .btn-ig{background:linear-gradient(45deg,#FA7E1E,#D62976 55%,#962FBF);color:#fff}.btn-ig:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(214,41,118,.7)}
 .ig-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .ig-grid a{aspect-ratio:1;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:var(--g,#222);position:relative}
-.ig-grid img{width:90%;transform:rotate(-14deg);transition:transform .5s var(--ease)}
+.ig-grid img{width:86%;height:70%;object-fit:contain;transform:rotate(-12deg);transition:transform .5s var(--ease),opacity .45s;filter:drop-shadow(0 12px 14px rgba(0,0,0,.5))}
+.ig-grid img.ld{opacity:0}
+.ig-grid img.cv{width:100%;height:100%;object-fit:cover;transform:none;filter:none}
+.ig-grid a:hover img.cv{transform:scale(1.06)}
 .ig-grid a:hover img{transform:rotate(-4deg) scale(1.08)}
 .ig-grid a::after{content:"";position:absolute;inset:0;background:rgba(10,10,10,.35);opacity:0;transition:.3s}
 .ig-grid a:hover::after{opacity:1}
@@ -699,6 +706,26 @@ textarea.inp{height:96px;padding:12px 14px;resize:vertical}
 .cfg-g textarea.inp{min-height:76px}
 .cfg-act{position:sticky;bottom:0;z-index:2;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;padding:16px 0 calc(16px + env(safe-area-inset-bottom));background:linear-gradient(rgba(10,10,10,0),var(--bg) 30%)}
 @media(max-width:640px){.cfg-g{grid-template-columns:minmax(0,1fr)}.cfg-c{padding:16px 14px 6px}.cfg-act .btn{flex:1}}
+/* painel › categorias */
+.ct-info{margin:-6px 0 18px;color:var(--mut);font-size:13.5px;line-height:1.5;max-width:70ch}
+.ct-th{background:var(--g,var(--card))}
+.ct-th img{width:90%;height:70%;object-fit:contain;transform:rotate(-10deg);filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+.ct-th img.cv{width:100%;height:100%;object-fit:cover;transform:none;filter:none}
+.ct-th img.ld{opacity:0}
+.ct-th svg{width:46%;height:46%;color:rgba(255,255,255,.3)}
+.row-a .mv{width:38px;padding:0;font-size:16px}
+.row-a .mv:disabled{opacity:.3;pointer-events:none}
+.ct-fm{width:min(720px,100%)}
+.ct-g{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;align-items:start}
+.ct-g .sty{cursor:default;width:100%}
+.ct-g .sty:hover{transform:none;box-shadow:none;border-color:var(--line)}
+.ct-cores{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ct-cores button{width:34px;height:34px;border-radius:50%;border:2px solid transparent;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+.ct-cores button.on{border-color:#fff;box-shadow:0 0 0 2px var(--or)}
+.ct-cores label{position:relative;width:34px;height:34px;border-radius:50%;border:1px dashed var(--line2);display:grid;place-items:center;font-size:18px;color:var(--mut);cursor:pointer;overflow:hidden}
+.ct-cores label input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.ct-g .ph-btns{margin-top:8px}
+@media(max-width:640px){.ct-g{grid-template-columns:minmax(0,1fr)}.ct-g .sty{width:200px;margin:0 auto}}
 /* pedido: avisos de estoque */
 .ped .stk-ok{display:inline-block;margin-top:6px;font-size:12.5px;color:#7ee2a8}
 .ped .stk-x{display:inline-block;margin-top:6px;font-size:12.5px;color:#ffb27a}
@@ -853,7 +880,6 @@ html.ldm-on,html.ldm-on body{overflow:hidden!important}
   <button class="ib burger" id="burger" aria-label="Abrir menu"><svg><use href="#i-menu"/></svg></button>
   <a class="logo" href="#topo" aria-label="AISHA SHOES, início"><img class="lg-img" src="img/logo.webp" alt="AISHA SHOES" width="52" height="52"></a>
   <nav class="nav" id="nav" aria-label="Categorias">
-   <button data-cat="lancamentos">Lançamentos</button><button data-cat="corrida">Corrida</button><button data-cat="casual">Casual</button><button data-cat="basquete">Basquete</button><button data-cat="ofertas">Ofertas</button>
   </nav>
   <div class="hd-r">
    <label class="search"><span class="sr">Buscar tênis</span><svg><use href="#i-search"/></svg><input type="search" id="qTop" placeholder="Buscar tênis" autocomplete="off"></label>
@@ -1021,7 +1047,7 @@ html.ldm-on,html.ldm-on body{overflow:hidden!important}
 <div class="adm" id="adm" aria-hidden="true">
  <div class="adm-h"><div class="wrap"><h3>Painel</h3><span class="mode" id="admMode"></span><span class="sp"></span><button class="btn btn-gh" style="min-height:40px" id="admClose">Ver site</button></div></div>
  <div class="adm-bd"><div class="wrap">
-  <div class="adm-tabs" role="tablist"><button type="button" role="tab" data-tab="ped" class="on">Pedidos <span class="bd" id="pedBadge"></span></button><button type="button" role="tab" data-tab="prod">Tênis</button><button type="button" role="tab" data-tab="site">Site</button></div>
+  <div class="adm-tabs" role="tablist"><button type="button" role="tab" data-tab="ped" class="on">Pedidos <span class="bd" id="pedBadge"></span></button><button type="button" role="tab" data-tab="prod">Tênis</button><button type="button" role="tab" data-tab="cat">Categorias</button><button type="button" role="tab" data-tab="site">Site</button></div>
   <section id="tabPed">
    <div class="ped-kpi" id="pedKpi"></div>
    <div class="ped-f" id="pedF"></div>
@@ -1030,6 +1056,11 @@ html.ldm-on,html.ldm-on body{overflow:hidden!important}
   <section id="tabProd" hidden>
   <div class="adm-top"><p id="admCount"></p><button class="btn btn-or" id="admNew">+ Cadastrar tênis</button></div>
   <div class="adm-list" id="admList"></div>
+  </section>
+  <section id="tabCat" hidden>
+   <div class="adm-top"><p id="ctCount"></p><button class="btn btn-or" id="ctNew">+ Nova categoria</button></div>
+   <p class="ct-info">As categorias aparecem no “Qual é o seu ritmo?”, nos filtros do catálogo, no menu e na hora de cadastrar um tênis. A foto do card é a do 1º tênis da categoria, a de um tênis que você escolher ou uma foto enviada por você. Use as setas para mudar a ordem.</p>
+   <div class="adm-list" id="ctList"></div>
   </section>
   <section id="tabSite" hidden>
    <form class="cfg" id="cfgForm" novalidate>
@@ -1046,7 +1077,7 @@ html.ldm-on,html.ldm-on body{overflow:hidden!important}
  <h3 id="fmT">Cadastrar tênis</h3>
  <div class="fm-g">
   <label class="fld full"><span>Nome do tênis</span><input class="inp" id="fName" required maxlength="80"></label>
-  <label class="fld"><span>Categoria</span><select class="inp" id="fCat"><option value="corrida">Corrida</option><option value="casual">Casual</option><option value="basquete">Basquete</option><option value="skate">Skate</option></select></label>
+  <label class="fld"><span>Categoria</span><select class="inp" id="fCat"></select></label>
   <label class="fld"><span>Cor</span><input class="inp" id="fColor" placeholder="Ex.: Preto / Laranja" maxlength="60"></label>
   <label class="fld"><span>Preço (R$)</span><input class="inp" id="fPrice" inputmode="decimal" placeholder="299,90" required></label>
   <label class="fld"><span>Preço antigo (R$) <small>opcional</small></span><input class="inp" id="fOld" inputmode="decimal" placeholder="349,90"></label>
@@ -1062,6 +1093,24 @@ html.ldm-on,html.ldm-on body{overflow:hidden!important}
  </div>
  <div class="lg-err" id="fmErr" role="alert"></div>
  <div class="fm-act"><button type="button" class="btn btn-gh" data-close>Cancelar</button><button class="btn btn-or" id="fmSave">Salvar tênis</button></div>
+</form></div>
+<!-- formulário da categoria -->
+<div class="ov" id="ctOv" aria-hidden="true" style="z-index:110"><form class="dlg fm ct-fm" id="ctFm" role="dialog" aria-modal="true" aria-labelledby="ctT" novalidate>
+ <button type="button" class="x" data-close aria-label="Fechar"><svg><use href="#i-x"/></svg></button>
+ <h3 id="ctT">Nova categoria</h3>
+ <div class="ct-g">
+  <div id="ctPrev" aria-hidden="true"></div>
+  <div>
+   <label class="fld"><span>Nome da categoria</span><input class="inp" id="ctNome" maxlength="20" required placeholder="Ex.: Chinelos"></label>
+   <div class="fld"><span>Cor do card</span><div class="ct-cores" id="ctCores"></div></div>
+   <div class="fld"><span>Foto do card</span><select class="inp" id="ctCapa"></select>
+    <div class="ph-btns"><label><svg><use href="#i-img"/></svg> Enviar foto<input type="file" accept="image/*" id="ctFile"></label></div>
+    <p class="ph-info">Foto do tênis de lado, com fundo branco ou cinza claro, fica melhor: o site tira o fundo sozinho.</p>
+   </div>
+  </div>
+ </div>
+ <div class="lg-err" id="ctErr" role="alert"></div>
+ <div class="fm-act"><button type="button" class="btn btn-gh" data-close>Cancelar</button><button class="btn btn-or" id="ctSave">Salvar categoria</button></div>
 </form></div>
 <!-- confirmação -->
 <div class="ov" id="cfOv" aria-hidden="true" style="z-index:120"><div class="dlg cf" role="alertdialog" aria-modal="true" aria-labelledby="cfT"><h3 id="cfT">Excluir tênis?</h3><p id="cfP"></p><div class="fm-act"><button class="btn btn-gh" data-close>Cancelar</button><button class="btn btn-or" id="cfYes">Sim, excluir</button></div></div></div>
@@ -1090,8 +1139,9 @@ const LOJA = {
   ['motoboy', 'Motoboy', 'São Paulo e região']
  ]
 };
-const CATS = {corrida: 'Corrida', casual: 'Casual', basquete: 'Basquete', skate: 'Skate'};
-const FILTROS = [['todos','Todos'],['lancamentos','Lançamentos'],['corrida','Corrida'],['casual','Casual'],['basquete','Basquete'],['skate','Skate'],['ofertas','Ofertas']];
+// categorias: as 4 de fábrica; o lojista cria, renomeia e reordena no painel › Categorias
+let CATS = {corrida: 'Corrida', casual: 'Casual', basquete: 'Basquete', skate: 'Skate'};
+let FILTROS = [['todos','Todos'],['lancamentos','Lançamentos'],['corrida','Corrida'],['casual','Casual'],['basquete','Basquete'],['skate','Skate'],['ofertas','Ofertas']];
 const ADMIN_EMAILS = [].concat((window.AISHA_FIREBASE || {}).adminEmails || (window.AISHA_FIREBASE || {}).adminEmail || []).map(e => String(e).trim().toLowerCase()).filter(Boolean);
 const TAMANHOS = [33,34,35,36,37,38,39,40,41,42,43,44];
 const LOW = 2;   // com 1 ou 2 pares no tamanho, o site mostra "últimos pares"
@@ -1143,6 +1193,66 @@ const isPhotoSrc = v => typeof v === 'string' && !!v && !v.startsWith('svg:');
 const imgOf = p => srcOf(imgsOf(p)[0]);
 const isPhoto = p => isPhotoSrc(imgsOf(p)[0]);
 const imgTag = (p, extra = '') => `<img src="${esc(imgOf(p))}" alt="${esc(p.name)}" loading="lazy" decoding="async"${isPhoto(p) ? ' class="ph"' : ''}${extra}>`;
+
+/* =========================================================
+   FOTO SEM FUNDO (cards de categoria e vitrine do Instagram)
+   Tira o fundo liso (branco/cinza claro) das fotos de produto
+   no próprio navegador. Foto de ambiente fica como está.
+   ========================================================= */
+function recorte(im) {
+ const M = 720, k = Math.min(1, M / Math.max(im.naturalWidth, im.naturalHeight)), w = Math.round(im.naturalWidth * k), h = Math.round(im.naturalHeight * k);
+ if (w < 40 || h < 40) return null;
+ const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+ const cx = cv.getContext('2d', {willReadFrequently: true}); cx.drawImage(im, 0, 0, w, h);
+ const id = cx.getImageData(0, 0, w, h), d = id.data, N = w * h;
+ const transp = d[3] < 20 && d[(w - 1) * 4 + 3] < 20 && d[(N - 1) * 4 + 3] < 20;   // já vem sem fundo: só corta as sobras
+ if (!transp) {
+  const bord = []; for (let x = 0; x < w; x++) bord.push(x, (h - 1) * w + x); for (let y = 1; y < h - 1; y++) bord.push(y * w, y * w + w - 1);
+  const med = c => { const a = bord.map(i => d[i * 4 + c]).sort((p, q) => p - q); return a[a.length >> 1]; };
+  const B = [med(0), med(1), med(2)];
+  if (B[0] + B[1] + B[2] < 540) return null;   // fundo escuro ou colorido
+  const dB = i => { const o = i * 4; return Math.max(Math.abs(d[o] - B[0]), Math.abs(d[o + 1] - B[1]), Math.abs(d[o + 2] - B[2])); };
+  const dP = (i, j) => { const a = i * 4, b = j * 4; return Math.max(Math.abs(d[a] - d[b]), Math.abs(d[a + 1] - d[b + 1]), Math.abs(d[a + 2] - d[b + 2])); };
+  if (bord.filter(i => dB(i) < 22).length < bord.length * .75) return null;   // fundo não é liso
+  // "balde de tinta" a partir das bordas: só avança por tons parecidos com o fundo e sem degrau (protege sola e couro brancos)
+  const mark = new Uint8Array(N), q = new Int32Array(N); let qh = 0, qt = 0;
+  bord.forEach(i => { if (!mark[i] && dB(i) < 22) { mark[i] = 1; q[qt++] = i; } });
+  while (qh < qt) {
+   const i = q[qh++], x = i % w;
+   for (const j of [x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1, i - w, i + w]) if (j >= 0 && j < N && !mark[j] && dB(j) < 24 && dP(i, j) < 3) { mark[j] = 1; q[qt++] = j; }
+  }
+  for (let i = 0; i < N; i++) {
+   if (mark[i]) { d[i * 4 + 3] = 0; continue; }
+   const x = i % w; let viz = 0;
+   for (const j of [x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1, i - w, i + w]) if (j >= 0 && j < N && mark[j]) viz++;
+   if (viz) d[i * 4 + 3] = Math.min(255, Math.round(255 * Math.min(1, dB(i) / 40) * (viz > 2 ? .6 : 1)));   // borda suave
+  }
+  cx.putImageData(id, 0, 0);
+ }
+ let x0 = w, y0 = h, x1 = -1, y1 = -1;
+ for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 24) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+ if (x1 < 0 || (x1 - x0) * (y1 - y0) < N * .04) return null;   // sobrou pouca coisa: melhor não mexer
+ const p = 4, out = document.createElement('canvas'); out.width = x1 - x0 + 1 + p * 2; out.height = y1 - y0 + 1 + p * 2;
+ out.getContext('2d').drawImage(cv, x0, y0, x1 - x0 + 1, y1 - y0 + 1, p, p, x1 - x0 + 1, y1 - y0 + 1);
+ return out;
+}
+const LIMPAS = new Map(), PRONTAS = new Map();
+const fotoLimpa = src => {
+ if (!LIMPAS.has(src)) LIMPAS.set(src, new Promise(ok => {
+  const im = new Image(), fim = r => { PRONTAS.set(src, r); ok(r); };
+  im.onload = () => { let cv = null; try { cv = recorte(im); } catch (e) {} if (!cv) return fim({src, cut: false}); cv.toBlob(b => fim(b ? {src: URL.createObjectURL(b), cut: true} : {src, cut: false}), 'image/png'); };
+  im.onerror = () => fim(null);
+  im.src = src;
+ }));
+ return LIMPAS.get(src);
+};
+// <img> que já sai pronto se a foto foi tratada antes; senão aparece suave quando ficar pronta
+let FILA = 0; const PEND = new Map();
+const fotoTag = src => { const r = PRONTAS.get(src); if (r) return `<img src="${esc(r.src)}" class="${r.cut ? 'ct' : 'cv'}" alt="" decoding="async">`; const k = 'f' + (++FILA); PEND.set(k, src); return `<img class="ld" data-limpa="${k}" alt="" decoding="async">`; };
+const limpaFotos = root => root.querySelectorAll('img[data-limpa]').forEach(im => {
+ const src = PEND.get(im.dataset.limpa); PEND.delete(im.dataset.limpa); im.removeAttribute('data-limpa'); if (!src) return;
+ fotoLimpa(src).then(r => { if (!r) { im.remove(); return; } im.onload = () => im.className = r.cut ? 'ct' : 'cv'; im.src = r.src; });
+});
 
 /* modelos de exemplo (aparecem só até o lojista cadastrar os reais) */
 const EXEMPLOS = [
@@ -1289,6 +1399,9 @@ const DB = {
  _cfgCb: null,
  onCfg(cb) { this._cfgCb = cb; },
  async saveCfg(c) {
+  // o Firestore não aceita lista dentro de lista: os passos do pop-up vão como {t, d}
+  c = {...c, pop: {...c.pop, passos: c.pop.passos.map(([t, d]) => ({t, d}))}};
+  if (JSON.stringify(c).length > 950000) throw new Error('grande');
   if (this.mode === 'demo') { store.set('aisha_demo_site', c); this._cfgCb && this._cfgCb(c); return; }
   const {fs, db} = this._fb; await fs.setDoc(fs.doc(db, 'config', 'site'), {...c, updatedAt: fs.serverTimestamp()});
  },
@@ -1327,7 +1440,7 @@ const PED_EXEMPLOS = () => [
    ESTADO
    ========================================================= */
 const S = {cat: 'todos', q: '', sort: 'destaques'};
-let ALL = [];
+let ALL = [], PRONTO = false;   // PRONTO: o catálogo já chegou do banco
 const isOffer = p => p.oldPrice && +p.oldPrice > +p.price;
 const pctOff = p => Math.round((1 - p.price / p.oldPrice) * 100);
 const tagOf = p => p.tag ? p.tag : (isOffer(p) ? `-${pctOff(p)}%` : (p.isNew ? 'Lançamento' : ''));
@@ -1440,7 +1553,30 @@ restart();
    Pop-up de boas-vindas e mensagens/botões dos banners.
    Os tênis 3D dos banners continuam fixos.
    ========================================================= */
-const BTN_DESTINOS = FILTROS.concat([['whatsapp', 'WhatsApp da loja']]);
+/* categorias: ficam salvas junto com os textos do site (config/site › cats) */
+const CAT_PADRAO = [
+ {id: 'corrida', nome: 'Corrida', cor: '#e07a3a', img: '', capa: ''},
+ {id: 'casual', nome: 'Casual', cor: '#6b6b6b', img: '', capa: ''},
+ {id: 'basquete', nome: 'Basquete', cor: '#c8102e', img: 'img/cat-basquete.webp', capa: ''},
+ {id: 'skate', nome: 'Skate', cor: '#1f6f5c', img: 'img/cat-skate.webp', capa: ''}
+];
+const CAT_MAX = 12, CAT_RESERV = ['todos', 'lancamentos', 'ofertas', 'whatsapp'];
+const CAT_CORES = ['#e07a3a', '#6b6b6b', '#c8102e', '#1f6f5c', '#2b3a8c', '#7b3fa0', '#d4a017', '#0e7490', '#be185d', '#4d7c0f'];
+const limpaCats = a => {
+ if (!Array.isArray(a) || !a.length) return CAT_PADRAO.map(c => ({...c}));
+ const vistos = new Set(), out = [];
+ a.forEach(c => {
+  if (!c || typeof c !== 'object' || out.length >= CAT_MAX) return;
+  const id = String(c.id || '').toLowerCase(); if (!/^[a-z0-9-]{1,30}$/.test(id) || CAT_RESERV.includes(id) || vistos.has(id)) return;
+  const nome = String(c.nome || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20); if (!nome) return;
+  const img = typeof c.img === 'string' && c.img.length < 130000 && SAFE_IMG.test(c.img) ? c.img : '';
+  vistos.add(id); out.push({id, nome, cor: /^#[0-9a-f]{6}$/i.test(c.cor) ? c.cor : '#6b6b6b', img, capa: typeof c.capa === 'string' ? c.capa.slice(0, 60) : ''});
+ });
+ return out.length ? out : CAT_PADRAO.map(c => ({...c}));
+};
+const escurece = (hex, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.substr(i, 2), 16) * k).toString(16).padStart(2, '0')).join('');
+const gradCat = cor => `radial-gradient(120% 90% at 80% 10%,${cor} 0%,${escurece(cor, .4)} 46%,#141414 90%)`;
+const destinos = (cats = CFG.cats) => [['todos', 'Todos'], ['lancamentos', 'Lançamentos']].concat(cats.map(c => [c.id, c.nome]), [['ofertas', 'Ofertas'], ['whatsapp', 'WhatsApp da loja']]);
 const CFG_PADRAO = {
  pop: {on: true, kick: 'BEM-VINDO À AISHA', titulo: 'Como comprar', sub: 'Tênis nacionais e importados',
   passos: [['Escolha o tênis e o tamanho', 'Veja as fotos, a cor e a numeração disponível.'], ['Envie o pedido pelo WhatsApp', 'A mensagem já vai pronta com os itens e os seus dados.'], ['Pague via Pix', 'Retire na loja ou receba em todo o Brasil. Atacado a partir de 6 peças.']],
@@ -1450,12 +1586,14 @@ const CFG_PADRAO = {
 const txt = (v, d, max) => (typeof v === 'string' ? v : d).replace(/[\u0000-\u0008\u000b-\u001f]/g, '').trim().slice(0, max) || d;
 const limpaCfg = c => {
  c = c && typeof c === 'object' ? c : {}; const P = CFG_PADRAO.pop, p = c.pop && typeof c.pop === 'object' ? c.pop : {};
+ const cats = limpaCats(c.cats), DEST = destinos(cats), ok = k => DEST.some(f => f[0] === k);
  return {
+  cats,
   pop: {on: p.on !== false, kick: txt(p.kick, P.kick, 40), titulo: txt(p.titulo, P.titulo, 40), sub: txt(p.sub, P.sub, 80),
    passos: P.passos.map((d, i) => { const x = Array.isArray(p.passos) && p.passos[i] ? p.passos[i] : []; return [txt(x[0] ?? x.t, d[0], 50), txt(x[1] ?? x.d, d[1], 140)]; }),
    btn: txt(p.btn, P.btn, 30), btnWa: txt(p.btnWa, P.btnWa, 34)},
   banners: CFG_PADRAO.banners.map((d, i) => { const b = Array.isArray(c.banners) && c.banners[i] && typeof c.banners[i] === 'object' ? c.banners[i] : {};
-   return {tag: txt(b.tag, d.tag, 28), titulo: txt(b.titulo, d.titulo, 48), texto: txt(b.texto, d.texto, 180), btn: txt(b.btn, d.btn, 26), destino: BTN_DESTINOS.some(f => f[0] === b.destino) ? b.destino : d.destino, btnWa: txt(b.btnWa, d.btnWa, 26), msg: txt(b.msg, d.msg, 200)}; })
+   return {tag: txt(b.tag, d.tag, 28), titulo: txt(b.titulo, d.titulo, 48), texto: txt(b.texto, d.texto, 180), btn: txt(b.btn, d.btn, 26), destino: ok(b.destino) ? b.destino : ok(d.destino) ? d.destino : 'todos', btnWa: txt(b.btnWa, d.btnWa, 26), msg: txt(b.msg, d.msg, 200)}; })
  };
 };
 // *palavra* no título vira destaque laranja
@@ -1463,6 +1601,7 @@ const destaque = t => esc(t).replace(/\*([^*]+)\*/g, '<em>$1</em>').replace(/\*/
 let CFG = limpaCfg(null);
 function aplicaCfg(c) {
  CFG = limpaCfg(c);
+ aplicaCats();
  slideEls.forEach((el, i) => {
   const b = CFG.banners[i]; if (!b) return;
   el.querySelector('.sl-tag').textContent = b.tag;
@@ -1497,7 +1636,7 @@ function paintCfg() {
   <div class="cfg-g">${fldC(`b${i}_tag`, 'Etiqueta', b.tag, 28)}${fldC(`b${i}_titulo`, 'Título', b.titulo, 48)}
   ${fldC(`b${i}_texto`, 'Mensagem', b.texto, 180, 'full')}
   ${fldC(`b${i}_btn`, 'Texto do botão laranja', b.btn, 26)}
-  <label class="fld"><span>Botão laranja leva para</span><select class="inp" name="b${i}_destino">${BTN_DESTINOS.map(([k, t]) => `<option value="${k}"${b.destino === k ? ' selected' : ''}>${k === 'whatsapp' ? t : 'Catálogo › ' + t}</option>`).join('')}</select></label>
+  <label class="fld"><span>Botão laranja leva para</span><select class="inp" name="b${i}_destino">${destinos().map(([k, t]) => `<option value="${k}"${b.destino === k ? ' selected' : ''}>${k === 'whatsapp' ? t : 'Catálogo › ' + t}</option>`).join('')}</select></label>
   ${fldC(`b${i}_btnWa`, 'Texto do botão do WhatsApp', b.btnWa, 26)}${fldC(`b${i}_msg`, 'Mensagem que chega no WhatsApp', b.msg, 200, 'full')}</div></div>`).join('')}`;
  $('cfgErr').textContent = ''; CFG_SUJO = false;
 }
@@ -1505,25 +1644,47 @@ $('cfgForm').addEventListener('input', () => { CFG_SUJO = true; });
 $('cfgForm').addEventListener('submit', async e => {
  e.preventDefault(); if (!DB.admin) return;
  const f = $('cfgForm').elements, v = n => f[n] ? f[n].value : undefined;
- const novo = limpaCfg({pop: {on: f.pop_on.checked, kick: v('pop_kick'), titulo: v('pop_titulo'), sub: v('pop_sub'), passos: [0, 1, 2].map(i => [v(`pop_p${i}t`), v(`pop_p${i}d`)]), btn: v('pop_btn'), btnWa: v('pop_btnWa')},
+ const novo = limpaCfg({cats: CFG.cats, pop: {on: f.pop_on.checked, kick: v('pop_kick'), titulo: v('pop_titulo'), sub: v('pop_sub'), passos: [0, 1, 2].map(i => [v(`pop_p${i}t`), v(`pop_p${i}d`)]), btn: v('pop_btn'), btnWa: v('pop_btnWa')},
   banners: CFG.banners.map((_, i) => ({tag: v(`b${i}_tag`), titulo: v(`b${i}_titulo`), texto: v(`b${i}_texto`), btn: v(`b${i}_btn`), destino: v(`b${i}_destino`), btnWa: v(`b${i}_btnWa`), msg: v(`b${i}_msg`)}))});
  $('cfgSave').disabled = true; $('cfgSave').textContent = 'Salvando…';
  try { await DB.saveCfg(novo); CFG_SUJO = false; aplicaCfg(novo); paintCfg(); toast('Textos do site atualizados'); }
  catch (err) { console.error(err); $('cfgErr').textContent = 'Não foi possível salvar. Verifique a conexão e tente de novo.'; }
  finally { $('cfgSave').disabled = false; $('cfgSave').textContent = 'Salvar alterações'; }
 });
-$('cfgReset').addEventListener('click', () => { const b = $('cfgReset'); if (b.dataset.ok !== '1') { b.dataset.ok = '1'; b.textContent = 'Tem certeza? Toque de novo'; setTimeout(() => { b.dataset.ok = ''; b.textContent = 'Restaurar textos originais'; }, 3000); return; } b.dataset.ok = ''; b.textContent = 'Restaurar textos originais'; CFG = limpaCfg(null); paintCfg(); CFG_SUJO = true; toast('Textos originais carregados. Toque em Salvar para aplicar.'); });
+$('cfgReset').addEventListener('click', () => { const b = $('cfgReset'); if (b.dataset.ok !== '1') { b.dataset.ok = '1'; b.textContent = 'Tem certeza? Toque de novo'; setTimeout(() => { b.dataset.ok = ''; b.textContent = 'Restaurar textos originais'; }, 3000); return; } b.dataset.ok = ''; b.textContent = 'Restaurar textos originais'; CFG = limpaCfg({cats: CFG.cats}); paintCfg(); CFG_SUJO = true; toast('Textos originais carregados. Toque em Salvar para aplicar.'); });
 
 /* =========================================================
    CATEGORIAS E CATÁLOGO
    ========================================================= */
-const STY = [['corrida', 'radial-gradient(120% 90% at 80% 10%,#e07a3a 0%,#5a2c10 45%,#1a1a1a 85%)', 0], ['casual', 'radial-gradient(120% 90% at 80% 10%,#6b6b6b 0%,#2a2a2a 50%,#141414 90%)', 1], ['basquete', 'radial-gradient(120% 90% at 80% 10%,#c8102e 0%,#4a0612 50%,#141414 90%)', 5], ['skate', 'radial-gradient(120% 90% at 80% 10%,#1f6f5c 0%,#0c2a23 50%,#141414 90%)', 7]];
-const paintCounts = () => {
- $('styles').innerHTML = STY.map(([k, g, ci], i) => { const n = countOf(k); return `<button class="sty" style="--g:${g}" data-go-cat="${k}"><span class="sty-n">0${i + 1}</span><img src="${imgOf({image: 'svg:' + ci})}" alt="" loading="lazy"><h3>${CATS[k]}</h3><small>${n ? `${n} ${n === 1 ? 'modelo' : 'modelos'}` : 'Ver modelos'}<i><svg><use href="#i-arr"/></svg></i></small></button>`; }).join('');
- $('mnavCats').innerHTML = FILTROS.filter(f => f[0] !== 'todos').map(([k, t]) => `<button class="cat" data-cat="${k}" data-go-cat="${k}">${t}<small>${countOf(k)}</small></button>`).join('');
- $('chips').innerHTML = FILTROS.map(([k, t]) => `<button class="chip${S.cat === k ? ' on' : ''}" role="tab" aria-selected="${S.cat === k}" data-cat="${k}">${t} <span style="opacity:.55;font-weight:500">${countOf(k)}</span></button>`).join('');
- $('igGrid').innerHTML = [0, 2, 3, 5, 9, 11].map(ci => `<a href="${LOJA.instagram}" target="_blank" rel="noopener noreferrer" tabindex="-1" style="--g:${['#1f1f1f','#2b1405','#1a1a1a','#151b33','#221d2b','#10261f'][[0,2,3,5,9,11].indexOf(ci)]}"><img src="${imgOf({image: 'svg:' + ci})}" alt="" loading="lazy"></a>`).join('');
+/* foto do card da categoria: a enviada no painel, a do tênis escolhido ou a do 1º tênis com foto */
+const capaDe = c => {
+ if (c.img) return c.img;
+ const ps = ALL.filter(p => p.category === c.id && isPhoto(p)).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+ const p = (c.capa && ps.find(x => x.id === c.capa)) || ps[0];
+ return p ? imgsOf(p)[0] : '';
 };
+const styHTML = (c, i, tag = 'button') => { const n = countOf(c.id), src = capaDe(c); return `<${tag} class="sty" style="--g:${gradCat(c.cor)}"${tag === 'button' ? ` data-go-cat="${esc(c.id)}"` : ''}><span class="sty-n">${String(i + 1).padStart(2, '0')}</span>${src ? fotoTag(src) : '<svg class="sty-ic"><use href="#i-shoe"/></svg>'}<h3>${esc(c.nome)}</h3><small>${n ? `${n} ${n === 1 ? 'modelo' : 'modelos'}` : 'Ver modelos'}<i><svg><use href="#i-arr"/></svg></i></small></${tag}>`; };
+/* vitrine do Instagram: fotos reais dos tênis cadastrados (lançamentos primeiro), completando com as fotos fixas da loja */
+const IG_FIXAS = ['img/cat-basquete.webp', 'img/entrada-tenis.webp', 'img/cat-skate.webp', 'img/entrada-tenis-2.webp', 'img/entrada-tenis-3.webp'];
+const igFotos = () => [...new Set(ALL.filter(isPhoto).sort((a, b) => (b.isNew - a.isNew) || ((a.order ?? 0) - (b.order ?? 0))).map(p => imgsOf(p)[0]).concat(CFG.cats.map(c => c.img).filter(Boolean), IG_FIXAS))].slice(0, 6);
+const paintCounts = () => {
+ $('styles').innerHTML = CFG.cats.map((c, i) => styHTML(c, i)).join('');
+ $('mnavCats').innerHTML = FILTROS.filter(f => f[0] !== 'todos').map(([k, t]) => `<button class="cat" data-cat="${esc(k)}" data-go-cat="${esc(k)}">${esc(t)}<small>${countOf(k)}</small></button>`).join('');
+ $('chips').innerHTML = FILTROS.map(([k, t]) => `<button class="chip${S.cat === k ? ' on' : ''}" role="tab" aria-selected="${S.cat === k}" data-cat="${esc(k)}">${esc(t)} <span style="opacity:.55;font-weight:500">${countOf(k)}</span></button>`).join('');
+ const G = ['#1f1f1f', '#2b1405', '#1a1a1a', '#151b33', '#221d2b', '#10261f'];
+ $('igGrid').innerHTML = igFotos().map((src, i) => `<a href="${LOJA.instagram}" target="_blank" rel="noopener noreferrer" tabindex="-1" style="--g:${G[i % G.length]}">${fotoTag(src)}</a>`).join('');
+ limpaFotos($('styles')); limpaFotos($('igGrid'));
+};
+/* espalha as categorias pelo site: menu, filtros, formulário do tênis */
+function aplicaCats() {
+ const cats = CFG.cats;
+ CATS = Object.fromEntries(cats.map(c => [c.id, c.nome]));
+ FILTROS = [['todos', 'Todos'], ['lancamentos', 'Lançamentos']].concat(cats.map(c => [c.id, c.nome]), [['ofertas', 'Ofertas']]);
+ $('nav').innerHTML = [['lancamentos', 'Lançamentos']].concat(cats.slice(0, 5).map(c => [c.id, c.nome]), [['ofertas', 'Ofertas']]).map(([k, t]) => `<button data-cat="${esc(k)}"${S.cat === k ? ' class="on"' : ''}>${esc(t)}</button>`).join('');
+ const v = $('fCat').value; $('fCat').innerHTML = cats.map(c => `<option value="${esc(c.id)}">${esc(c.nome)}</option>`).join(''); if (CATS[v]) $('fCat').value = v;
+ if (!FILTROS.some(f => f[0] === S.cat)) S.cat = 'todos';
+ if (PRONTO) { paintCounts(); render(); if (adm.classList.contains('open')) { paintAdm(); paintCats(); } }
+}
 const lista = () => {
  const q = norm(S.q);
  let l = ALL.filter(p => S.cat === 'todos' ? true : S.cat === 'lancamentos' ? p.isNew : S.cat === 'ofertas' ? isOffer(p) : p.category === S.cat);
@@ -1541,6 +1702,7 @@ const cardHTML = (p, i) => {
  </article>`;
 };
 const render = () => {
+ if (!FILTROS.some(f => f[0] === S.cat)) S.cat = 'todos';
  const l = lista(), nm = FILTROS.find(f => f[0] === S.cat)[1];
  $('grid').innerHTML = l.length ? l.map(cardHTML).join('') : !ALL.length ? `<div class="empty"><b>Novidades chegando</b>Os modelos estão sendo cadastrados. Fale com a loja e veja o que tem disponível hoje.<br><a class="btn btn-wa" href="${waOi}" target="_blank" rel="noopener noreferrer"><svg><use href="#i-wa"/></svg> Ver modelos no WhatsApp</a></div>` : `<div class="empty"><b>Nenhum tênis encontrado</b>${S.q ? `Não achamos “${esc(S.q)}”. Tente outro nome ou ` : 'Ainda não há modelos aqui. '}<button class="chip" style="margin-left:6px" data-cat="todos">ver todos</button></div>`;
  $('catInfo').innerHTML = `<b>${l.length}</b> ${l.length === 1 ? 'modelo' : 'modelos'}${S.cat !== 'todos' ? ` em <b>${esc(nm)}</b>` : ''}${S.q ? ` para “${esc(S.q)}”` : ''}${(S.cat !== 'todos' || S.q) ? '<button data-clear>Limpar filtros</button>' : ''}`;
@@ -1835,7 +1997,7 @@ function paintPed() {
   <footer><span class="tt">Total ${brl(o.total)}${o.entrega === 'envio' ? ' <small>+ frete</small>' : ''}</span><span class="ped-a"><a class="btn btn-wa" href="${telWa(o.cliente && o.cliente.tel, `Olá, ${(o.cliente && o.cliente.nome || '').split(' ')[0]}! Aqui é da Aisha Shoes, sobre o seu pedido de ${dt(o.createdAt)}.`)}" target="_blank" rel="noopener noreferrer"><svg><use href="#i-wa"/></svg> ${esc(o.cliente && o.cliente.tel || 'WhatsApp')}</a><button type="button" class="del" data-pdel="${esc(o.id)}">Excluir</button></span></footer>
  </article>`).join('') : `<div class="ped-e"><b>${PEDS.length ? 'Nenhum pedido com esse status' : 'Nenhum pedido ainda'}</b><p>Cada pedido que um cliente envia pelo WhatsApp a partir do site aparece aqui, com itens, endereço e contato.</p></div>`;
 }
-document.querySelector('.adm-tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; document.querySelectorAll('.adm-tabs button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); }); $('tabPed').hidden = b.dataset.tab !== 'ped'; $('tabProd').hidden = b.dataset.tab !== 'prod'; $('tabSite').hidden = b.dataset.tab !== 'site'; if (b.dataset.tab === 'site') paintCfg(); });
+document.querySelector('.adm-tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; document.querySelectorAll('.adm-tabs button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); }); $('tabPed').hidden = b.dataset.tab !== 'ped'; $('tabProd').hidden = b.dataset.tab !== 'prod'; $('tabCat').hidden = b.dataset.tab !== 'cat'; $('tabSite').hidden = b.dataset.tab !== 'site'; if (b.dataset.tab === 'site') paintCfg(); if (b.dataset.tab === 'cat') paintCats(); });
 $('pedF').addEventListener('click', e => { const b = e.target.closest('[data-pf]'); if (b) { PEDF = b.dataset.pf; paintPed(); } });
 $('pedList').addEventListener('change', async e => { const s = e.target.closest('select[data-st]'); if (!s) return; s.disabled = true; try { const r = await DB.setStatus(s.dataset.st, s.value); toast(`Pedido marcado como ${stNome(s.value).toLowerCase()}${r === 'volta' ? ' · pares devolvidos ao estoque' : r === 'sai' ? ' · pares retirados do estoque de novo' : ''}`); } catch (err) { console.error(err); toast('Não foi possível mudar o status.'); paintPed(); } finally { s.disabled = false; } });
 $('pedList').addEventListener('click', async e => { const b = e.target.closest('[data-pdel]'); if (!b) return; if (b.dataset.ok !== '1') { b.dataset.ok = '1'; b.textContent = 'Confirmar?'; setTimeout(() => { b.dataset.ok = ''; b.textContent = 'Excluir'; }, 3000); return; } try { await DB.delPedido(b.dataset.pdel); toast('Pedido excluído'); } catch (err) { toast('Não foi possível excluir.'); } });
@@ -1868,7 +2030,7 @@ function paintAdm() {
  $('admMode').textContent = DB.mode === 'demo' ? 'Modo demonstração' : 'Online';
  const l = ALL.slice().sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
  $('admCount').textContent = `${l.length} ${l.length === 1 ? 'tênis cadastrado' : 'tênis cadastrados'}${DB.mode === 'demo' ? ' · neste modo, os dados ficam só neste navegador' : ''}`;
- $('admList').innerHTML = l.length ? l.map(p => `<div class="row"><div class="it-img">${imgTag(p)}</div><div><b>${esc(p.name)}</b><small>${esc(CATS[p.category] || '')} · ${hasStock(p) ? `${totalPares(p)} ${totalPares(p) === 1 ? 'par' : 'pares'} em ${(p.sizes || []).length} tamanhos` : `${(p.sizes || []).length} tamanhos`}${lowOf(p).length ? ` (${lowOf(p).length} acabando)` : ''}${hasStock(p) && !totalPares(p) ? ' · <b style="color:#ff6b6b">esgotado</b>' : ''}${p.isNew ? ' · Lançamento' : ''}${p.exemplo ? ' · exemplo' : ''}</small></div><span class="pr">${brl(p.price)}${hasWh(p) ? `<small style="display:block;font-weight:600">atacado ${brl(p.wholesale)}</small>` : ''}</span><div class="row-a"><button data-ed="${esc(p.id)}">Editar</button><button class="del" data-del="${esc(p.id)}">Excluir</button></div></div>`).join('') : '<div class="empty"><b>Nenhum tênis ainda</b>Toque em “Cadastrar tênis” para começar.</div>';
+ $('admList').innerHTML = l.length ? l.map(p => `<div class="row"><div class="it-img">${imgTag(p)}</div><div><b>${esc(p.name)}</b><small>${CATS[p.category] ? esc(CATS[p.category]) : '<b style="color:var(--or)">sem categoria</b>'} · ${hasStock(p) ? `${totalPares(p)} ${totalPares(p) === 1 ? 'par' : 'pares'} em ${(p.sizes || []).length} tamanhos` : `${(p.sizes || []).length} tamanhos`}${lowOf(p).length ? ` (${lowOf(p).length} acabando)` : ''}${hasStock(p) && !totalPares(p) ? ' · <b style="color:#ff6b6b">esgotado</b>' : ''}${p.isNew ? ' · Lançamento' : ''}${p.exemplo ? ' · exemplo' : ''}</small></div><span class="pr">${brl(p.price)}${hasWh(p) ? `<small style="display:block;font-weight:600">atacado ${brl(p.wholesale)}</small>` : ''}</span><div class="row-a"><button data-ed="${esc(p.id)}">Editar</button><button class="del" data-del="${esc(p.id)}">Excluir</button></div></div>`).join('') : '<div class="empty"><b>Nenhum tênis ainda</b>Toque em “Cadastrar tênis” para começar.</div>';
 }
 $('admList').addEventListener('click', e => { const ed = e.target.closest('[data-ed]'); if (ed) return openForm(ALL.find(p => p.id === ed.dataset.ed)); const d = e.target.closest('[data-del]'); if (d) askDel(ALL.find(p => p.id === d.dataset.del)); });
 $('admNew').addEventListener('click', () => openForm(null));
@@ -1883,7 +2045,7 @@ const fmt = v => v == null || v === '' ? '' : (+v).toFixed(2).replace('.', ',');
 function openForm(p) {
  FM = {id: p ? p.id : null, images: p ? imgsOf(p).slice(0, 3) : [], order: p ? p.order : undefined};
  $('fmT').textContent = p ? 'Editar tênis' : 'Cadastrar tênis';
- $('fName').value = p ? p.name : ''; $('fCat').value = p ? p.category : 'corrida'; $('fColor').value = p ? (p.color || '') : '';
+ $('fName').value = p ? p.name : ''; $('fCat').value = p && CATS[p.category] ? p.category : CFG.cats[0].id; $('fColor').value = p ? (p.color || '') : '';
  $('fPrice').value = p ? fmt(p.price) : ''; $('fOld').value = p ? fmt(p.oldPrice) : ''; $('fWh').value = p ? fmt(p.wholesale) : ''; $('fTag').value = p ? (p.tag || '') : '';
  $('fNew').checked = p ? !!p.isNew : false; $('fDesc').value = p ? (p.description || '') : '';
  const legado = p && !hasStock(p);
@@ -1894,15 +2056,15 @@ function openForm(p) {
  openOv('fmOv');
 }
 /* reduz a foto antes de salvar (máx. 900 px, WebP/JPEG) */
-function reduzir(file) {
+function reduzir(file, M = 800, lim = 280000) {
  return new Promise((ok, no) => {
   if (!file || !file.type.startsWith('image/')) return no(new Error('Escolha um arquivo de imagem.'));
   const url = URL.createObjectURL(file), im = new Image();
   im.onload = () => {
-   const M = 800, k = Math.min(1, M / Math.max(im.width, im.height)), w = Math.round(im.width * k), h = Math.round(im.height * k);
+   const k = Math.min(1, M / Math.max(im.width, im.height)), w = Math.round(im.width * k), h = Math.round(im.height * k);
    const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const cx = cv.getContext('2d'); cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, w, h); cx.drawImage(im, 0, 0, w, h); URL.revokeObjectURL(url);
    let q = .82, out = cv.toDataURL('image/webp', q); if (!out.startsWith('data:image/webp')) out = cv.toDataURL('image/jpeg', q);
-   while (out.length > 280000 && q > .4) { q -= .1; out = cv.toDataURL(out.startsWith('data:image/webp') ? 'image/webp' : 'image/jpeg', q); }
+   while (out.length > lim && q > .4) { q -= .1; out = cv.toDataURL(out.startsWith('data:image/webp') ? 'image/webp' : 'image/jpeg', q); }
    ok(out);
   };
   im.onerror = () => { URL.revokeObjectURL(url); no(new Error('Não foi possível ler esta imagem.')); };
@@ -1941,6 +2103,78 @@ $('fm').addEventListener('submit', async e => {
  } catch (err) { console.error(err); $('fmErr').textContent = 'Não foi possível salvar. Verifique a conexão e tente de novo.'; }
  finally { $('fmSave').disabled = false; $('fmSave').textContent = 'Salvar tênis'; }
 });
+/* ---- categorias no painel ---- */
+const nTenis = id => ALL.filter(p => p.category === id).length;
+const slug = s => norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 24) || 'categoria';
+function paintCats() {
+ const cats = CFG.cats, orfaos = ALL.filter(p => !CATS[p.category]).length;
+ $('ctCount').textContent = `${cats.length} ${cats.length === 1 ? 'categoria' : 'categorias'} · máximo ${CAT_MAX}`;
+ $('ctNew').disabled = cats.length >= CAT_MAX;
+ $('ctList').innerHTML = cats.map((c, i) => {
+  const n = nTenis(c.id), src = capaDe(c), pc = c.capa && ALL.find(p => p.id === c.capa && p.category === c.id);
+  const fonte = c.img ? (c.img.startsWith('img/') ? 'foto da loja' : 'foto enviada') : pc ? `foto do ${esc(pc.name)}` : src ? 'foto do 1º tênis' : 'sem foto ainda';
+  return `<div class="row"><div class="it-img ct-th" style="--g:${gradCat(c.cor)}">${src ? fotoTag(src) : '<svg><use href="#i-shoe"/></svg>'}</div><div><b>${esc(c.nome)}</b><small>${n} tênis · ${fonte}</small></div><div class="row-a"><button class="mv" data-cmv="${i}" data-d="-1" aria-label="Subir ${esc(c.nome)}"${i ? '' : ' disabled'}>↑</button><button class="mv" data-cmv="${i}" data-d="1" aria-label="Descer ${esc(c.nome)}"${i < cats.length - 1 ? '' : ' disabled'}>↓</button><button data-ced="${i}">Editar</button><button class="del" data-cdel="${i}">Excluir</button></div></div>`;
+ }).join('') + (orfaos ? `<p class="ct-info" style="margin:12px 0 0"><b style="color:var(--or)">${orfaos} ${orfaos === 1 ? 'tênis está' : 'tênis estão'} sem categoria.</b> Eles aparecem só em “Todos”. Abra em Tênis › Editar e escolha uma categoria.</p>` : '');
+ limpaFotos($('ctList'));
+}
+async function salvaCats(cats, msg) { const novo = limpaCfg({...CFG, cats}); await DB.saveCfg(novo); aplicaCfg(novo); toast(msg); }
+const erroCat = err => { console.error(err); toast(err && err.message === 'grande' ? 'Fotos pesadas demais: tire a foto enviada de alguma categoria.' : 'Não foi possível salvar. Verifique a conexão e tente de novo.'); };
+$('ctList').addEventListener('click', async e => {
+ const ed = e.target.closest('[data-ced]'), mv = e.target.closest('[data-cmv]'), del = e.target.closest('[data-cdel]');
+ if (ed) return openCat(+ed.dataset.ced);
+ if (mv) { const i = +mv.dataset.cmv, j = i + +mv.dataset.d, a = CFG.cats.slice(); if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; try { await salvaCats(a, 'Ordem das categorias atualizada'); } catch (err) { erroCat(err); } return; }
+ if (!del) return;
+ const i = +del.dataset.cdel, c = CFG.cats[i], n = nTenis(c.id);
+ if (CFG.cats.length <= 1) return toast('O site precisa de pelo menos 1 categoria.');
+ if (n) return toast(`“${c.nome}” tem ${n} tênis. Mude eles de categoria antes de excluir.`);
+ if (del.dataset.ok !== '1') { del.dataset.ok = '1'; del.textContent = 'Confirmar?'; setTimeout(() => { del.dataset.ok = ''; del.textContent = 'Excluir'; }, 3000); return; }
+ try { await salvaCats(CFG.cats.filter((_, k) => k !== i), `Categoria “${c.nome}” excluída`); } catch (err) { erroCat(err); }
+});
+let CT = null;
+function openCat(i) {
+ const c = i == null ? null : CFG.cats[i];
+ if (!c && CFG.cats.length >= CAT_MAX) return toast(`O limite é de ${CAT_MAX} categorias.`);
+ CT = c ? {...c, up: c.img, i} : {id: null, nome: '', cor: CAT_CORES.find(k => !CFG.cats.some(x => x.cor === k)) || CAT_CORES[0], img: '', up: '', capa: '', i: null};
+ $('ctT').textContent = c ? 'Editar categoria' : 'Nova categoria';
+ $('ctNome').value = CT.nome; $('ctErr').textContent = ''; $('ctNome').classList.remove('bad');
+ paintCt(); openOv('ctOv');
+}
+function paintCt() {
+ $('ctCores').innerHTML = CAT_CORES.map(k => `<button type="button" style="--c:${k}" data-cor="${k}" class="${CT.cor === k ? 'on' : ''}" aria-label="Cor ${k}"></button>`).join('') + `<label title="Outra cor" style="${CAT_CORES.includes(CT.cor) ? '' : `background:${CT.cor};border-style:solid`}">+<input type="color" id="ctCor" value="${CT.cor}" aria-label="Escolher outra cor"></label>`;
+ const ps = CT.id ? ALL.filter(p => p.category === CT.id && isPhoto(p)).sort((a, b) => (a.order ?? 0) - (b.order ?? 0)) : [];
+ $('ctCapa').innerHTML = `<option value="auto">Automática (foto do 1º tênis da categoria)</option>${CT.up ? `<option value="up">${CT.up.startsWith('img/') ? 'Foto da loja (atual)' : 'Foto enviada'}</option>` : ''}${ps.map(p => `<option value="p:${esc(p.id)}">Foto do tênis: ${esc(p.name)}</option>`).join('')}`;
+ $('ctCapa').value = CT.img ? 'up' : CT.capa && ps.some(p => p.id === CT.capa) ? 'p:' + CT.capa : 'auto';
+ paintCtPrev();
+}
+function paintCtPrev() {
+ const c = {id: CT.id || '__nova', nome: $('ctNome').value.trim() || 'Nova categoria', cor: CT.cor, img: CT.img, capa: CT.capa};
+ $('ctPrev').innerHTML = styHTML(c, CT.i ?? CFG.cats.length, 'div'); limpaFotos($('ctPrev'));
+}
+$('ctNome').addEventListener('input', paintCtPrev);
+$('ctCores').addEventListener('click', e => { const b = e.target.closest('[data-cor]'); if (b) { CT.cor = b.dataset.cor; paintCt(); } });
+$('ctCores').addEventListener('input', e => { if (e.target.id !== 'ctCor' || !/^#[0-9a-f]{6}$/i.test(e.target.value)) return; CT.cor = e.target.value; const l = e.target.parentElement; l.style.background = CT.cor; l.style.borderStyle = 'solid'; $('ctCores').querySelectorAll('button').forEach(b => b.classList.remove('on')); paintCtPrev(); });
+$('ctCapa').addEventListener('change', () => { const v = $('ctCapa').value; CT.img = v === 'up' ? CT.up : ''; CT.capa = v.startsWith('p:') ? v.slice(2) : ''; paintCtPrev(); });
+$('ctFile').addEventListener('change', async e => {
+ const f = e.target.files[0]; e.target.value = ''; if (!f) return; $('ctErr').textContent = '';
+ try { const out = await reduzir(f, 640, 90000); CT.img = CT.up = out; CT.capa = ''; paintCt(); toast('Foto pronta. Toque em Salvar categoria.'); }
+ catch (err) { $('ctErr').textContent = err.message; }
+});
+$('ctFm').addEventListener('submit', async e => {
+ e.preventDefault(); if (!DB.admin) return;
+ const nome = $('ctNome').value.replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20);
+ $('ctNome').classList.remove('bad');
+ if (!nome) { $('ctErr').textContent = 'Dê um nome para a categoria.'; $('ctNome').classList.add('bad'); return; }
+ if (CFG.cats.some((c, k) => k !== CT.i && norm(c.nome) === norm(nome))) { $('ctErr').textContent = 'Já existe uma categoria com esse nome.'; $('ctNome').classList.add('bad'); return; }
+ const a = CFG.cats.slice(); let id = CT.id;
+ if (!id) { const base = slug(nome); id = base; let n = 2; while (CAT_RESERV.includes(id) || a.some(c => c.id === id)) id = `${base}-${n++}`; }
+ const c = {id, nome, cor: CT.cor, img: CT.img, capa: CT.capa};
+ if (CT.i == null) a.push(c); else a[CT.i] = c;
+ $('ctSave').disabled = true; $('ctSave').textContent = 'Salvando…';
+ try { await salvaCats(a, CT.i == null ? `Categoria “${nome}” criada` : 'Categoria atualizada'); closeOv('ctOv'); }
+ catch (err) { console.error(err); $('ctErr').textContent = err && err.message === 'grande' ? 'A foto ficou pesada demais. Tente outra foto ou use a automática.' : 'Não foi possível salvar. Verifique a conexão e tente de novo.'; }
+ finally { $('ctSave').disabled = false; $('ctSave').textContent = 'Salvar categoria'; }
+});
+$('ctNew').addEventListener('click', () => openCat(null));
 let DEL = null;
 function askDel(p) { DEL = p; $('cfP').textContent = `“${p.name}” sairá do catálogo para todos os clientes. Essa ação não pode ser desfeita.`; openOv('cfOv'); }
 $('cfYes').addEventListener('click', async () => { if (!DEL) return; $('cfYes').disabled = true; try { await DB.remove(DEL.id); closeOv('cfOv'); toast('Tênis excluído'); } catch (e) { toast('Não foi possível excluir agora.'); } finally { $('cfYes').disabled = false; DEL = null; } });
@@ -1948,14 +2182,15 @@ $('cfYes').addEventListener('click', async () => { if (!DEL) return; $('cfYes').
 /* =========================================================
    INÍCIO
    ========================================================= */
+aplicaCats();
 DB.init(list => {
  ALL = (list || []).filter(p => p && typeof p.name === 'string' && p.name && p.price != null && !(p.exemplo && !PREVIA)).map(p => {
-  const q = {...p, name: p.name.slice(0, 80), color: String(p.color || '').slice(0, 60), description: String(p.description || '').slice(0, 500), tag: String(p.tag || '').slice(0, 18), category: CATS[p.category] ? p.category : 'casual', price: +p.price, oldPrice: p.oldPrice ? +p.oldPrice : null, wholesale: p.wholesale ? +p.wholesale : (p.exemplo ? Math.round(p.price * .72) - .1 : null)};
+  const q = {...p, name: p.name.slice(0, 80), color: String(p.color || '').slice(0, 60), description: String(p.description || '').slice(0, 500), tag: String(p.tag || '').slice(0, 18), category: typeof p.category === 'string' ? p.category.slice(0, 40) : '', price: +p.price, oldPrice: p.oldPrice ? +p.oldPrice : null, wholesale: p.wholesale ? +p.wholesale : (p.exemplo ? Math.round(p.price * .72) - .1 : null)};
   if (hasStock(q)) { q.stock = limpaStock(q.stock); q.sizes = TAMANHOS.filter(n => q.stock[String(n)] > 0); q.low = q.sizes.filter(n => q.stock[String(n)] <= LOW); }
   return q;
  });
- paintCounts(); setModo(MODO);
- if (adm.classList.contains('open')) paintAdm();
+ PRONTO = true; paintCounts(); setModo(MODO);
+ if (adm.classList.contains('open')) { paintAdm(); paintCats(); }
  if (PD && $('pdOv').classList.contains('open') && !ALL.some(p => p.id === PD.p.id)) closeOv('pdOv');
  if (!checkHash.done) { checkHash.done = true; checkHash(); }
  if (BAG.length) paintBag();
